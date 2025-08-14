@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clients</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .container { max-width: 600px; margin: 40px auto; text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; }
+    th { background: #f0f0f0; }
+    button { margin: 10px; padding: 10px 20px; }
+    form { margin-bottom: 30px; }
+    input, select { padding: 8px; margin: 5px; width: calc(100% - 22px); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Clients List</h1>
+
+    <form id="createClientForm">
+      <input type="text" name="client_name" placeholder="Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="text" name="identification" placeholder="Identification" required />
+      <input type="text" name="address" placeholder="Address" required />
+      <input type="text" name="phone" placeholder="Phone" required />
+      <button type="submit">Create Client</button>
+    </form>
+
+    <button onclick="getAll()">Reload</button>
+    <button onclick="window.location.href='dashboard.html'">Go back to Dashboard</button>
+    <div id="msg"></div>
+    <table id="clientsTable" style="display:none;">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Identification</th>
+          <th>Address</th>
+          <th>Phone</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <script src="../public/clients.js"></script>
+  <script>
+    getAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Transaction management</title>
+</head>
+<body>
+
+  <h1>Transaction management</h1>
+
+  <div id="msg"></div>
+
+  <table id="transactionsTable" style="display:none;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Client</th>
+        <th>Date</th>
+        <th>Amount</th>
+        <th>State</th>
+        <th>Type</th>
+        <th>Platform ID</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h2>Create new Transaction</h2>
+  <form id="createTransactionForm">
+    <input name="trans_id" type="number" placeholder="Transaction ID" required />
+    <input name="client_id" type="number" placeholder="Client ID" required />
+    <input type="date" name="trans_date" required />
+    <input name="amount" placeholder="Amount" required />
+    <input name="trans_type" placeholder="Type of transaction" required />
+    <input name="id_plat" type="number" placeholder="ID Platform" required />
+    <select name="state" required>
+      <option value="">Select state</option>
+      <option value="pending">Pending</option>
+      <option value="completed">Completed</option>
+      <option value="failed">Failed</option>
+    </select>
+    <button type="submit">Create Transaction</button>
+  </form>
+
+  <script src="../public/transactions.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+CREATE DATABASE pd_Emanuel_Gaviria_Lovelace;
+
+USE pd_Emanuel_Gaviria_Lovelace;
+
+CREATE TABLE clients (
+	client_id INT PRIMARY KEY AUTO_INCREMENT,
+    client_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    identification VARCHAR(20) NOT NULL UNIQUE,
+    address VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL UNIQUE
+);
+
+CREATE TABLE platform (
+	id_plat INT PRIMARY KEY AUTO_INCREMENT,
+	platform_name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE transactions (
+    trans_id VARCHAR(50) PRIMARY KEY,
+    trans_date DATE NOT NULL,
+    amount INT NOT NULL CHECK (amount > 0),
+    state ENUM('Pendiente', 'failed', 'completed') NOT NULL,
+    trans_type VARCHAR(20),
+    id_plat INT,
+    client_id INT,
+    FOREIGN KEY (id_plat) REFERENCES platform(id_plat)
+    ON UPDATE SET NULL
+    ON DELETE SET NULL,
+    FOREIGN KEY (client_id) REFERENCES clients(client_id)
+    ON UPDATE SET NULL
+    ON DELETE SET NULL
+);
+
+CREATE TABLE bills(
+    bill_id  VARCHAR(50) PRIMARY KEY,
+    period DATE NOT NULL,
+    invoiced_bill INT NOT NULL, CHECK (invoiced_bill > 0),
+    amount_pay INT NOT NULL, CHECK (amount_pay > 0),
+    trans_id VARCHAR(50),
+    FOREIGN KEY (trans_id) REFERENCES transactions(trans_id)
+	ON UPDATE SET NULL
+    ON DELETE SET NULL
+);
+
+SELECT * FROM clients;
+SELECT * FROM platform;
+SELECT * FROM transactions;
+SELECT * FROM bills;
+
+ALTER TABLE transactions ADD COLUMN state ENUM('Pendiente','Fallida','Completada');
+
+
+
+DELETE FROM clients WHERE client_id;
